@@ -12,7 +12,7 @@ Watch and phone talk over Bluetooth with Zepp OS messages (ZML `request` / `call
 
 ## One question, step by step
 
-1. **Ask Iris** (or **Continue**) opens the system keyboard; with its microphone the watch dictates, and the text goes to the phone.
+1. **Ask Iris** (or **Continue**) records the question when a speech service is configured: the recording goes to the phone in small chunks, and the phone gets the text from `POST <speech service>/api/v1/audio/transcriptions`. Otherwise it opens the system keyboard; with its microphone the watch dictates, and the text goes to the phone.
 2. The phone starts a *run* on Hermes (`POST /v1/runs`), in the chosen session.
 3. Every 2 seconds it asks for the run's status (`GET /v1/runs/{id}`) and reads the session's latest messages to see which tool is in use. The watch shows it with the eyes: thinking, tool (with its name), done, error.
 4. When the run is finished, the reply goes to the watch, which vibrates and shows it; scroll with the crown.

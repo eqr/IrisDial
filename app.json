@@ -4,12 +4,12 @@
     "appId": 1098714,
     "appName": "Iris Dial",
     "appType": "app",
-    "version": { "code": 4, "name": "0.1.3" },
+    "version": { "code": 5, "name": "0.1.4" },
     "icon": "icon.png",
     "vender": "Variety Project",
-    "description": "Iris al polso: chat con Hermes Agent"
+    "description": "Iris on your wrist: chat with Hermes Agent"
   },
-  "permissions": ["data:os.device.info", "device:os.local_storage"],
+  "permissions": ["data:os.device.info", "device:os.local_storage", "device:os.mic"],
   "runtime": {
     "apiVersion": { "compatible": "3.0", "target": "3.0", "minVersion": "3.0" }
   },
@@ -18,6 +18,9 @@
     "common": {
       "module": {
         "page": { "pages": ["page/index.page", "page/attesa.page", "page/risposta.page", "page/sessioni.page"] },
+        "app-widget": {
+          "widgets": [{ "path": "app-widget/index", "icon": "icon.png", "name": "Ask Iris", "runtime": { "type": "js" } }]
+        },
         "app-side": { "path": "app-side/index" },
         "setting": { "path": "setting/index" }
       },

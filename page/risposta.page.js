@@ -31,7 +31,7 @@ Page({
       y += px(36)
     }
     // un po' di pulizia del markdown: grassetti, codice, titoli ed elenchi diventano testo semplice
-    const testo = (d.a || 'Nessuna risposta')
+    const testo = (d.a || 'No reply')
       .replace(/\*\*([^*]+)\*\*/g, '$1').replace(/`([^`]+)`/g, '$1').replace(/^#+\s*/gm, '').replace(/^\s*[-*]\s+/gm, '• ')
     let h = px(600)
     try { h = hmUI.getTextLayout(testo, { text_size: px(28), text_width: W, wrapped: 1 }).height + px(10) } catch (e) {}
@@ -40,13 +40,13 @@ Page({
     hmUI.createWidget(hmUI.widget.BUTTON, {
       x: px(120), y, w: px(240), h: px(68), radius: px(34),
       normal_color: 0x7cc4ff, press_color: 0x5aa6e6, color: 0x04121f, text_size: px(26),
-      text: 'Continua', click_func: () => { dati().continua = true; back() },
+      text: 'Continue', click_func: () => { dati().continua = true; back() },
     })
     y += px(80)
     hmUI.createWidget(hmUI.widget.BUTTON, {
       x: px(140), y, w: px(200), h: px(56), radius: px(28),
       normal_color: 0x141824, press_color: 0x1f2433, color: 0xaab0c4, text_size: px(22),
-      text: 'Nuova chat', click_func: () => { dati().nuovaChat = true; back() },
+      text: 'New chat', click_func: () => { dati().nuovaChat = true; back() },
     })
     // spazio in fondo, così l'ultimo pulsante non finisce sotto il bordo rotondo
     hmUI.createWidget(hmUI.widget.FILL_RECT, { x: 0, y: y + px(56), w: px(10), h: px(140), color: 0x000000 })

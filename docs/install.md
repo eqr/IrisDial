@@ -4,7 +4,6 @@
 
 Iris Dial is a test version (0.1.x): you ask a question on the watch, the phone carries it to your Hermes through a tunnel, and the reply comes back to your wrist.
 
-> The watch interface is in Italian for now. The labels below are given in Italian with their meaning in brackets.
 
 ## What you need
 
@@ -32,7 +31,7 @@ The `.zab` file attached to each Release is the same package, but the Zepp app c
 
 ### Updating
 
-Run `tools\installa-sul-telefono.ps1` again and scan the new QR code: it fetches the latest version and installs it over the old one. Your settings in the Zepp app (tunnel and keys) are kept.
+Run `tools\installa-sul-telefono.ps1` again and scan the new QR code: it fetches the latest version and installs it over the old one. Your settings in the Zepp app (tunnel, keys and optional speech settings) are kept.
 
 If Windows blocks the script ("running scripts is disabled"), start it from PowerShell like this: `powershell -ExecutionPolicy Bypass -File .\tools\installa-sul-telefono.ps1`.
 
@@ -42,24 +41,28 @@ Zepp app → your watch → **Apps** → **Iris Dial** → **Settings**:
 
 | Field | What to enter |
 |---|---|
-| Indirizzo del tunnel *(tunnel address)* | e.g. `https://iris.yourdomain.com` |
+| Tunnel address | e.g. `https://iris.yourdomain.com` |
 | Cloudflare · Client ID | the service token's Client ID |
 | Cloudflare · Client Secret | the service token's Client Secret |
-| Chiave di Hermes *(Hermes key)* | Hermes' `API_SERVER_KEY` |
+| Hermes API key | Hermes' `API_SERVER_KEY` |
+| Speech service address (optional) | The HTTPS origin of your speech service |
+| Speech API key | The key for that speech service |
+| Speech language (optional) | A two-letter lowercase code, such as `en`; leave blank for automatic detection |
 
-Then press **Prova il collegamento** *(test the connection)*: it should say **Collegata** *(connected)*. The keys stay on the phone and are never sent to the watch.
+Then press **Test connection**: it should say **Connected**. Keys stay on the phone and are never sent to the watch. Speech settings are optional. When both speech fields are filled, the watch records and the phone sends the audio only to that HTTPS address for transcription. Without them, the existing watch keyboard stays in use.
 
 ## 4. Try it on the watch
 
-Open **Iris Dial** and press **Chiedi a Iris** *(Ask Iris)*: dictate with the keyboard's microphone (or type) and send. A full-screen waiting page shows big eyes and what Iris is doing (thinking, using a tool); the screen stays on until the reply, up to about 5 minutes. If it takes longer, **Aspetta ancora** *(keep waiting)* resumes the same answer without asking again.
+Open **Iris Dial** and press **Ask Iris**: speak and press **Send** when speech is configured, or use the keyboard. A full-screen waiting page shows big eyes and what Iris is doing (thinking, using a tool); the screen stays on until the reply, up to about 5 minutes. If it takes longer, **Keep waiting** resumes the same answer without asking again.
 
 | First screen | |
 |---|---|
-| **Chiedi a Iris** *(Ask Iris)* | starts a new chat and opens the keyboard |
-| **Chat fissata** *(pinned chat)* | your pinned conversation (just one), to pick it up quickly |
-| round clock button | **history**: Hermes' latest conversations (Telegram and Iris Notch ones too). Tap one to continue it; **Fissa** *(pin)* puts it on the pinned-chat button |
+| **Ask Iris** | starts a new chat and opens voice recording when speech is configured, otherwise the keyboard |
+| **Ask Iris** card | same, straight from the watch face: swipe right, scroll down, tap the settings icon and add the card |
+| **Pinned chat** | your pinned conversation (just one), to pick it up quickly |
+| round clock button | **History**: Hermes' latest conversations (Telegram and Iris Notch ones too). Tap one to continue it; **Pin** puts it on the pinned-chat button |
 
-In the reply, scroll with the crown; at the end there are **Continua** *(continue, same conversation)* and **Nuova chat** *(new chat)*.
+In the reply, scroll with the crown; at the end there are **Continue** and **New chat**.
 
 ## Not there yet
 

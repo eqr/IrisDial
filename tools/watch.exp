@@ -1,0 +1,42 @@
+# Connects to the phone through the Zepp bridge, installs the build and takes a screenshot of the watch.
+# The phone must show Zepp > developer mode > Bridge.
+set zeus [lindex $argv 0]
+set build [lindex $argv 1]
+set timeout 60
+spawn -noecho $zeus bridge
+expect {
+  -ex {bridge$} {}
+  eof { puts "\nFAILED: the bridge did not start"; exit 2 }
+  timeout { puts "\nFAILED: the bridge did not start"; exit 2 }
+}
+set connected 0
+for {set i 0} {$i < 200 && !$connected} {incr i} {
+  sleep 3
+  send "connect\r"
+  set timeout 6
+  expect {
+    -re {[Ss]uccessfully connected} { set connected 1 }
+    "Which online target" { send "\r"; exp_continue }
+    "No connectable" { if {$i == 0} { puts "\n>>> On the phone open Zepp > developer mode > + > Bridge. Waiting 10 minutes..." } }
+    timeout {}
+  }
+}
+if {!$connected} { puts "\nFAILED: the phone did not open Bridge"; exit 3 }
+set timeout 120
+send "install\r"
+expect {
+  "Which device" { send "\r"; exp_continue }
+  "getting package" {}
+  timeout { puts "\nFAILED: the build did not finish"; exit 4 }
+}
+puts "\n>>> Build $build sent. Open Iris Dial on the watch. The screenshot is taken in 40 seconds."
+set timeout 40
+expect { timeout {} eof { puts "\nFAILED: the bridge closed"; exit 5 } }
+set timeout 30
+send "screenshot\r"
+expect {
+  "screenShot path" { puts "\n>>> Screenshot received" }
+  timeout { puts "\n>>> No screenshot came back" }
+}
+send "exit\r"
+expect eof

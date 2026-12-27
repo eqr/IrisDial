@@ -19,7 +19,7 @@ Dictate a question · watch the eyes think · read the reply with the crown.
 
 ---
 
-> **Status: test version 0.1.3.** It's here to prove the idea works end to end: question on the watch → phone → tunnel → Hermes → answer on the wrist. The watch interface is in Italian for now.
+> **Status: test version 0.1.4.** It's here to prove the idea works end to end: question on the watch → phone → tunnel → Hermes → answer on the wrist.
 
 <img src="docs/images/screens.png" alt="Iris Dial screens on the Balance 2">
 
@@ -29,7 +29,7 @@ Dictate a question · watch the eyes think · read the reply with the crown.
 
 | | On the watch |
 |---|---|
-| <img src="docs/images/2-dictation.png" width="200"> | Press **Ask Iris** (a new chat) and dictate: *“What do I have tomorrow morning?”*, then ✓. |
+| <img src="docs/images/2-dictation.png" width="200"> | Press **Ask Iris** (a new chat) and speak if a speech service is configured, or use the keyboard; then send: *“What do I have tomorrow morning?”*. |
 | <img src="docs/images/4-tool.png" width="200"> | The eyes turn orange and the tool Iris is using appears below: *calendar*. |
 | <img src="docs/images/5-reply.png" width="200"> | The watch buzzes and shows the reply: *“Tomorrow morning you have two things: the dentist at 9:30, and a call with Luca about the quote at 11…”*. Scroll with the crown; at the end, **Continue** and **New chat**. |
 | <img src="docs/images/6-history.png" width="200"> | **History** (the round clock button): Hermes' latest conversations, including the ones started on Telegram or on your PC. Tap one to continue it, or **Pin** it to the *Pinned chat* button on the home screen. |
@@ -39,10 +39,10 @@ The real answers are written by your Hermes Agent, with its own tools (calendar,
 ## What it does
 
 - **Iris' eyes**, which blink and change color while Iris works: thinking, using a tool (with its name), answering, error.
-- **Ask Iris**: dictate the question with the watch's voice keyboard, or type it.
-- **Three buttons**: *Ask Iris* (new chat), your *pinned chat* to pick it up quickly and, next to it, the round *history* button (Telegram and Iris Notch conversations too). At the end of each reply, *Continue* stays in the same conversation.
+- **Ask Iris**: record a spoken question when an optional speech service is configured, or type it with the keyboard. Without speech settings, the keyboard stays available.
+- **Three buttons**: *Ask Iris* (new chat), your *Pinned chat* to pick it up quickly and, next to it, the round *History* button (Telegram and Iris Notch conversations too). At the end of each reply, *Continue* stays in the same conversation.
 - **Full-screen eyes while Iris works**, with the screen kept on until the reply (even several minutes, with *Keep waiting*).
-- **Connection test** from the watch and from the settings in the Zepp app, with clear errors (Cloudflare token, Hermes key, Hermes needs updating).
+- **Test connection** from the watch and from the settings in the Zepp app, with clear errors (Cloudflare token, Hermes key, Hermes needs updating).
 
 ## How it's connected
 
@@ -50,13 +50,13 @@ The real answers are written by your Hermes Agent, with its own tools (calendar,
 Watch ──Bluetooth──▶ Zepp app (phone) ──HTTPS──▶ Cloudflare Access ──tunnel──▶ Hermes at home
 ```
 
-The keys live only in the Zepp app's settings on your phone, never on the watch. Details in [docs/architecture.md](docs/architecture.md).
+The Hermes and Cloudflare keys live only in the Zepp app's settings on your phone, never on the watch. With optional speech settings, the phone sends the recording only to that HTTPS speech service, then sends the transcript to Hermes. Details in [docs/architecture.md](docs/architecture.md).
 
 ## Privacy
 
-- Iris Dial has **no servers, no account and no analytics**. Your questions go from your phone to **your own** Hermes, and nowhere else.
+- Iris Dial has **no servers, no account and no analytics**. Text questions go from your phone to **your own** Hermes. If you configure speech, the phone sends recordings to that speech service for transcription, then sends the text to Hermes.
 - **Two locks**: Cloudflare Access only lets through requests with your service token, then Hermes checks its API key. No ports open on your router.
-- Dictation is done by the watch's own system keyboard.
+- Without speech settings, voice input uses the watch's own system keyboard. With speech settings, recordings stay on the phone until sent to the configured speech service.
 
 More in [PRIVACY.md](PRIVACY.md).
 
@@ -67,7 +67,7 @@ Full guide: [**docs/install.md**](docs/install.md) ([italiano](docs/installazion
 1. Hermes with its API server, behind a [Cloudflare tunnel](docs/cloudflare-tunnel.md) with a service token.
 2. Zepp app → Profile → Settings → About → tap the Zepp icon **7 times** to enable Developer mode.
 3. On Windows, run `tools\installa-sul-telefono.ps1` and scan the QR code from Developer mode. Run it again to update.
-4. Paste the tunnel address and keys into Iris Dial's settings in the Zepp app, then **test the connection**.
+4. Paste the tunnel address and keys into Iris Dial's settings in the Zepp app, then **test the connection**. Optionally add an HTTPS speech service address and API key.
 
 ## The code
 

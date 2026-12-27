@@ -5,7 +5,7 @@ Iris Dial has no servers, no account and no analytics. It only talks to the serv
 | What | Where it goes | When |
 |---|---|---|
 | Your questions, the replies, session names | from the Zepp app on your phone to **your own Hermes**, through **your own** Cloudflare tunnel | when you use the app |
-| Your voice | turned into text by the **watch's own system keyboard** (Zepp OS dictation); Iris Dial only receives the text | when you dictate |
+| Your voice | without speech settings: turned into text by the **watch's own system keyboard** (Zepp OS dictation), and Iris Dial only receives the text. With speech settings: Iris Dial records the question, and your phone sends the recording to the **speech service you configured**; the watch deletes its copy afterwards | when you dictate |
 | Tunnel address, Cloudflare service token, Hermes key | the Zepp app's settings storage on your phone; never sent to the watch | — |
 
 Cloudflare sees the requests that pass through your tunnel, under Cloudflare's own terms; what Hermes does with your messages depends on your Hermes setup and on the model provider it uses.
